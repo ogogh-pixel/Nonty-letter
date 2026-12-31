@@ -163,8 +163,45 @@
       border: 1px solid rgba(217, 107, 148, 0.42);
       color: #000000 !important;
       font-size: 0.95rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: #ffffff;
+    }
+    .countdown-box {
+      margin: 0 auto 18px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(217, 107, 148, 0.35);
+      max-width: 480px;
+    }
+    .countdown-label {
+      color: #000000 !important;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+    .time-unit {
+      background: var(--blush);
+      border-radius: 12px;
+      padding: 8px 4px;
+      border: 1px solid rgba(217, 107, 148, 0.25);
+    }
+    .time-unit span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #000000 !important;
+      line-height: 1.2;
+    }
+    .time-unit small {
+      color: #000000 !important;
+      font-size: 0.82rem;
     }
     .message,
     .message div,
@@ -264,6 +301,17 @@
       <div class="letter" id="letter">
         <div class="days-badge" id="days-badge"></div>
         <h1>كل سنة وأنتي معايا</h1>
+
+        <div class="countdown-box">
+          <div class="countdown-label" id="countdown-label">العد التنازلي لبداية 2027</div>
+          <div class="countdown-grid">
+            <div class="time-unit"><span id="cd-days">00</span><small>Days</small></div>
+            <div class="time-unit"><span id="cd-hours">00</span><small>Hours</small></div>
+            <div class="time-unit"><span id="cd-mins">00</span><small>Mins</small></div>
+            <div class="time-unit"><span id="cd-secs">00</span><small>Secs</small></div>
+          </div>
+        </div>
+
         <div class="message caret" id="message"></div>
         <div class="photo-box" id="photo-box">
           <img src="photo.jpg" alt="صورة لنونتي" />
@@ -276,6 +324,7 @@
   <script>
     const SECRET_PASS = "21/4/2025";
     const START_DATE = "21/04/2025";
+    const TARGET_DATE = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
     const ARABIC_MESSAGE = `سينتهي عام لن أحب غيرك فيه، وسيبدأ عام لن أحب غيرك فيه. ❤️`;
 
@@ -283,6 +332,7 @@
 
     const TYPE_SPEED = 28;
     let hasStartedTyping = false;
+    let timerInterval = null;
 
     function calcDays(dateStr) {
       const [d, m, y] = dateStr.split("/").map(Number);
@@ -290,6 +340,33 @@
       const now = new Date();
       const diff = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
       return `من ${diff} يوم`;
+    }
+
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const diff = TARGET_DATE - Date.now();
+      const label = document.getElementById("countdown-label");
+      if (diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        if (label) label.textContent = "كل سنة وأنتي طيبة — بدأ 2027 ❤️";
+        if (timerInterval) clearInterval(timerInterval);
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = pad(days);
+      document.getElementById("cd-hours").textContent = pad(hours);
+      document.getElementById("cd-mins").textContent = pad(mins);
+      document.getElementById("cd-secs").textContent = pad(secs);
     }
 
     function spawnHearts() {
@@ -350,6 +427,9 @@
         const letter = document.getElementById("letter");
         letter.style.display = "block";
         document.getElementById("days-badge").textContent = calcDays(START_DATE);
+
+        updateCountdown();
+        timerInterval = setInterval(updateCountdown, 1000);
 
         const bgMusic = document.getElementById("bg-music");
         if (bgMusic) {
