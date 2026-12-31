@@ -158,10 +158,17 @@
       text-align: center;
       outline: none;
       margin-bottom: 12px;
+      transition: background 0.3s ease, opacity 0.3s ease;
     }
     input:focus {
       border-color: var(--rose);
       box-shadow: 0 0 0 4px rgba(217, 107, 148, 0.16);
+    }
+    input:disabled {
+      background: #f5e6ec;
+      color: #777777;
+      cursor: not-allowed;
+      opacity: 0.85;
     }
     button {
       width: 100%;
@@ -175,10 +182,14 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 20px rgba(184, 74, 115, 0.22);
-      transition: transform 0.15s ease, filter 0.2s ease;
+      transition: transform 0.15s ease, filter 0.2s ease, opacity 0.3s ease;
     }
-    button:hover { filter: brightness(1.05); }
-    button:active { transform: scale(0.98); }
+    button:hover:not(:disabled) { filter: brightness(1.05); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
     .error {
       color: #c92a55;
       min-height: 24px;
@@ -290,7 +301,7 @@
   <div class="wrap">
     <div class="card" id="card">
       <div class="countdown-box" id="shared-countdown">
-        <div class="countdown-label" id="countdown-label">العد التنازلي لبداية 2027</div>
+        <div class="countdown-label" id="countdown-label">العد التنازلي لفتح الرسالة (بداية 2027)</div>
         <div class="countdown-grid">
           <div class="time-unit"><span id="cd-days">00</span><small>Days</small></div>
           <div class="time-unit"><span id="cd-hours">00</span><small>Hours</small></div>
@@ -302,9 +313,9 @@
       <div id="lock-screen">
         <div class="envelope"><div class="seal">♥</div></div>
         <h1>رسالة لنونتي</h1>
-        <p class="hint" dir="ltr">Enter password</p>
-        <input type="text" id="pass" autocomplete="off" />
-        <button onclick="unlock()">افتح الظرف</button>
+        <p class="hint" id="lock-hint">الرسالة هتتفتح الساعة 12:00 بالليل</p>
+        <input type="text" id="pass" autocomplete="off" placeholder="مقفول لحد بداية السنة..." disabled />
+        <button id="unlock-btn" onclick="unlock()" disabled>مقفول لسه</button>
         <div class="error" id="error"></div>
       </div>
 
@@ -326,11 +337,11 @@
     const TARGET_DATE = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
     const ARABIC_MESSAGE = `سينتهي عام لن أحب غيرك فيه، وسيبدأ عام لن أحب غيرك فيه. ❤️`;
-
     const ENGLISH_MESSAGE = `A year is ending in which I will love no one but you, and a new year is beginning in which I will love no one but you. ❤️`;
 
     const TYPE_SPEED = 28;
     let hasStartedTyping = false;
+    let isUnlockedByTime = false;
 
     function calcDays(dateStr) {
       const [d, m, y] = dateStr.split("/").map(Number);
@@ -344,15 +355,29 @@
       return String(Math.max(0, n)).padStart(2, "0");
     }
 
+    function enablePasswordField() {
+      isUnlockedByTime = true;
+      const passInput = document.getElementById("pass");
+      const unlockBtn = document.getElementById("unlock-btn");
+      const lockHint = document.getElementById("lock-hint");
+      const cdBox = document.getElementById("shared-countdown");
+
+      passInput.disabled = false;
+      passInput.placeholder = "اكتبي الباسورد هنا";
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = "افتح الظرف";
+      lockHint.textContent = "Enter password";
+      lockHint.setAttribute("dir", "ltr");
+
+      if (cdBox) cdBox.style.display = "none";
+    }
+
     function updateCountdown() {
       const diff = TARGET_DATE - Date.now();
-      const label = document.getElementById("countdown-label");
       if (diff <= 0) {
-        document.getElementById("cd-days").textContent = "00";
-        document.getElementById("cd-hours").textContent = "00";
-        document.getElementById("cd-mins").textContent = "00";
-        document.getElementById("cd-secs").textContent = "00";
-        if (label) label.textContent = "كل سنة وأنتي طيبة — بدأ 2027 ❤️";
+        if (!isUnlockedByTime) {
+          enablePasswordField();
+        }
         return;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -418,6 +443,8 @@
     }
 
     function unlock() {
+      if (!isUnlockedByTime) return;
+
       const input = document.getElementById("pass").value.trim();
       const card = document.getElementById("card");
       const error = document.getElementById("error");
@@ -448,7 +475,7 @@
     }
 
     document.getElementById("pass").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlock();
+      if (e.key === "Enter" && isUnlockedByTime) unlock();
     });
   </script>
 </body>
