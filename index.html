@@ -195,8 +195,28 @@
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
+    .photo-box {
+      margin: 24px auto 0;
+      max-width: 420px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .photo-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .photo-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(217, 107, 148, 0.35);
+      box-shadow: 0 14px 30px rgba(184, 74, 115, 0.16);
+      display: block;
+    }
     .signature {
-      margin-top: 28px;
+      margin-top: 24px;
       color: var(--rose-deep);
       font-family: 'Aref Ruqaa', serif;
       font-size: 1.35rem;
@@ -233,6 +253,9 @@
         <div class="days-badge" id="days-badge"></div>
         <h1>كل سنة وأنتي معايا</h1>
         <div class="message caret" id="message"></div>
+        <div class="photo-box" id="photo-box">
+          <img src="PM.jpeg" alt="صورة لنونتي" />
+        </div>
         <div class="signature" id="signature">إلى الأبد — محمود</div>
       </div>
     </div>
@@ -323,6 +346,7 @@
         }
 
         typeBothMessages(document.getElementById("message"), () => {
+          document.getElementById("photo-box").classList.add("show");
           document.getElementById("signature").classList.add("show");
         });
         spawnHearts();
