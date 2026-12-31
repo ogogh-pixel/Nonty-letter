@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة لنونتي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff8fa;
+      --card: #ffffff;
+      --rose: #d96b94;
+      --rose-deep: #b84a73;
+      --blush: #fde7ef;
+      --text: #3a232d;
+      --muted: #8c6a78;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      color: var(--text);
+      font-family: 'Amiri', serif;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(217, 107, 148, 0.18), transparent 46%),
+        radial-gradient(circle at 15% 88%, rgba(251, 207, 224, 0.55), transparent 52%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(217, 107, 148, 0.34);
+      font-size: 18px;
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) translateX(24px);
+        opacity: 0;
+      }
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(700px, 100%);
+      perspective: 1200px;
+    }
+    .card {
+      background: linear-gradient(165deg, #ffffff, var(--blush));
+      border: 1.5px solid rgba(217, 107, 148, 0.32);
+      border-radius: 20px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(184, 74, 115, 0.14);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    .envelope {
+      width: 88px;
+      height: 58px;
+      margin: 0 auto 18px;
+      position: relative;
+      background: linear-gradient(145deg, #f497b8, var(--rose));
+      border: 1.5px solid rgba(184, 74, 115, 0.45);
+      border-radius: 8px;
+      box-shadow: 0 12px 24px rgba(217, 107, 148, 0.25);
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%);
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--rose-deep);
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(184, 74, 115, 0.22);
+    }
+    h1 {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.1rem;
+      margin: 0 0 8px;
+      color: var(--rose-deep);
+    }
+    .hint {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 1.08rem;
+      letter-spacing: 0.3px;
+    }
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(217, 107, 148, 0.35);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 1.08rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(217, 107, 148, 0.16);
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e882a7, var(--rose-deep));
+      color: #ffffff;
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(184, 74, 115, 0.22);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    button:hover { filter: brightness(1.05); }
+    button:active { transform: scale(0.98); }
+    .error {
+      color: #c92a55;
+      min-height: 24px;
+      margin-top: 10px;
+      font-size: 0.98rem;
+    }
+    .letter {
+      display: none;
+      animation: reveal 0.8s ease forwards;
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .days-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 107, 148, 0.42);
+      color: var(--rose-deep);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+    .message {
+      line-height: 2.2;
+      font-size: 1.4rem;
+      min-height: 150px;
+      white-space: pre-line;
+      text-align: center;
+      margin-top: 18px;
+    }
+    .en-part {
+      direction: ltr;
+      text-align: center;
+      display: block;
+      margin-top: 22px;
+      color: #6b4354;
+      font-size: 1.18rem;
+    }
+    .caret::after {
+      content: "|";
+      color: var(--rose);
+      margin-right: 3px;
+      animation: blink 0.85s infinite;
+    }
+    .caret.done::after {
+      display: none;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .signature {
+      margin-top: 28px;
+      color: var(--rose-deep);
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .signature.show {
+      opacity: 1;
+    }
+    .shake { animation: shake 0.35s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="card" id="card">
+      <div id="lock-screen">
+        <div class="envelope"><div class="seal">♥</div></div>
+        <h1>رسالة لنونتي</h1>
+        <p class="hint" dir="ltr">Enter password</p>
+        <input type="text" id="pass" autocomplete="off" />
+        <button onclick="unlock()">افتح الظرف</button>
+        <div class="error" id="error"></div>
+      </div>
+
+      <div class="letter" id="letter">
+        <div class="days-badge" id="days-badge"></div>
+        <h1>كل سنة وأنتي معايا</h1>
+        <div class="message caret" id="message"></div>
+        <div class="signature" id="signature">إلى الأبد — محمود</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_PASS = "21/4/2025";
+    const START_DATE = "21/04/2025";
+
+    const ARABIC_MESSAGE = `سينتهي عام لن أحب غيرك فيه، وسيبدأ عام لن أحب غيرك فيه. ❤️`;
+
+    const ENGLISH_MESSAGE = `A year is ending in which I will love no one but you, and a new year is beginning in which I will love no one but you. ❤️`;
+
+    const TYPE_SPEED = 28;
+    let hasStartedTyping = false;
+
+    function calcDays(dateStr) {
+      const [d, m, y] = dateStr.split("/").map(Number);
+      const start = new Date(y, m - 1, d);
+      const now = new Date();
+      const diff = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+      return `من ${diff} يوم`;
+    }
+
+    function spawnHearts() {
+      const container = document.getElementById("hearts");
+      const symbols = ["✦", "♥", "✧"];
+      setInterval(() => {
+        const el = document.createElement("span");
+        el.className = "heart";
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.animationDuration = (6 + Math.random() * 5) + "s";
+        el.style.fontSize = (14 + Math.random() * 12) + "px";
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 11000);
+      }, 700);
+    }
+
+    function typeText(text, element, onDone) {
+      let i = 0;
+      function step() {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i < text.length) {
+          setTimeout(step, TYPE_SPEED);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+      step();
+    }
+
+    function typeBothMessages(container, onDone) {
+      if (hasStartedTyping) return;
+      hasStartedTyping = true;
+
+      container.innerHTML = "";
+      const arBox = document.createElement("div");
+      const enBox = document.createElement("span");
+      enBox.className = "en-part";
+      container.appendChild(arBox);
+
+      typeText(ARABIC_MESSAGE, arBox, () => {
+        container.appendChild(enBox);
+        typeText(ENGLISH_MESSAGE, enBox, () => {
+          container.classList.add("done");
+          if (onDone) onDone();
+        });
+      });
+    }
+
+    function unlock() {
+      const input = document.getElementById("pass").value.trim();
+      const card = document.getElementById("card");
+      const error = document.getElementById("error");
+
+      if (input === SECRET_PASS) {
+        document.getElementById("lock-screen").style.display = "none";
+        const letter = document.getElementById("letter");
+        letter.style.display = "block";
+        document.getElementById("days-badge").textContent = calcDays(START_DATE);
+
+        const bgMusic = document.getElementById("bg-music");
+        if (bgMusic) {
+          bgMusic.volume = 0.5;
+          bgMusic.play().catch(() => {});
+        }
+
+        typeBothMessages(document.getElementById("message"), () => {
+          document.getElementById("signature").classList.add("show");
+        });
+        spawnHearts();
+      } else {
+        error.textContent = "الباسورد ده مش مظبوط.. جربي تاني";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+      }
+    }
+
+    document.getElementById("pass").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+  </script>
+</body>
+</html>
