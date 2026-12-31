@@ -12,8 +12,8 @@
       --rose: #d96b94;
       --rose-deep: #b84a73;
       --blush: #fde7ef;
-      --text: #111111;
-      --muted: #222222;
+      --text: #000000;
+      --muted: #000000;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,7 +22,7 @@
       display: grid;
       place-items: center;
       padding: 28px 18px;
-      color: var(--text);
+      color: #000000;
       font-family: 'Amiri', serif;
       background:
         radial-gradient(circle at 50% 12%, rgba(217, 107, 148, 0.18), transparent 46%),
@@ -91,7 +91,7 @@
       height: 26px;
       border-radius: 50%;
       background: #ffffff;
-      color: #111111;
+      color: #000000;
       font-size: 13px;
       display: grid;
       place-items: center;
@@ -102,10 +102,10 @@
       font-family: 'Aref Ruqaa', serif;
       font-size: 2.1rem;
       margin: 0 0 8px;
-      color: #111111;
+      color: #000000 !important;
     }
     .hint {
-      color: var(--muted);
+      color: #000000 !important;
       margin: 0 0 20px;
       font-size: 1.08rem;
       letter-spacing: 0.3px;
@@ -116,7 +116,7 @@
       border-radius: 12px;
       border: 1.5px solid rgba(217, 107, 148, 0.35);
       background: #ffffff;
-      color: var(--text);
+      color: #000000;
       font-size: 1.08rem;
       text-align: center;
       outline: none;
@@ -161,10 +161,16 @@
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(217, 107, 148, 0.42);
-      color: #111111;
+      color: #000000 !important;
       font-size: 0.95rem;
       margin-bottom: 16px;
       background: #ffffff;
+    }
+    .message,
+    .message div,
+    .message span {
+      color: #000000 !important;
+      font-weight: 700;
     }
     .message {
       line-height: 2.2;
@@ -173,19 +179,19 @@
       white-space: pre-line;
       text-align: center;
       margin-top: 18px;
-      color: #111111;
     }
     .en-part {
       direction: ltr;
       text-align: center;
       display: block;
       margin-top: 22px;
-      color: #111111;
+      color: #000000 !important;
       font-size: 1.18rem;
+      font-weight: 700;
     }
     .caret::after {
       content: "|";
-      color: #111111;
+      color: #000000;
       margin-right: 3px;
       animation: blink 0.85s infinite;
     }
@@ -223,7 +229,7 @@
     }
     .signature {
       margin-top: 24px;
-      color: #111111;
+      color: #000000 !important;
       font-family: 'Aref Ruqaa', serif;
       font-size: 1.35rem;
       opacity: 0;
